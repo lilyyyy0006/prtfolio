@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Elham Ahmed Mohamed — Computer and Information Technology student portfolio." />
+  <meta name="theme-color" content="#172b46" />
+  <title>Elham Ahmed Mohamed | Portfolio</title>
+  <style>
+    :root {
+      --navy: #172b46;
+      --navy-2: #233e60;
+      --blue: #c9d9e9;
+      --blue-2: #e4edf5;
+      --paper: #f7f8fa;
+      --white: #ffffff;
+      --ink: #1e2d40;
+      --muted: #687789;
+      --line: #dce4ec;
+      --shadow: 0 18px 55px rgba(23, 43, 70, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(201,217,233,.55), transparent 24rem),
+        radial-gradient(circle at 0% 45%, rgba(228,237,245,.7), transparent 26rem),
+        var(--paper);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 44px)); margin: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247,248,250,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220,228,236,.85);
+    }
+    .nav { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { color: var(--navy); font-weight: 800; letter-spacing: -.04em; font-size: 1.08rem; }
+    .brand span { color: #6f91b4; }
+    .nav-links { display: flex; gap: 25px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--navy); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--white); color: var(--navy); border-radius: 12px; padding: 8px 12px; font: inherit; }
+
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 65px; padding: 88px 0 100px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 11px; color: #6d8eaf; font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .19em; }
+    .eyebrow::before { content: ""; width: 32px; height: 1px; background: #86a4c2; }
+    h1 { margin: 20px 0 22px; color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.055em; font-size: clamp(3.2rem, 7vw, 6.1rem); line-height: .99; }
+    h1 span { color: #7899ba; font-style: italic; }
+    .hero-copy { max-width: 610px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px; font-size: .91rem; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { background: var(--navy); color: white; box-shadow: 0 10px 24px rgba(23,43,70,.16); }
+    .button-primary:hover { background: var(--navy-2); }
+    .button-secondary { border: 1px solid #cbd8e5; color: var(--navy); background: rgba(255,255,255,.65); }
+    .hero-visual { position: relative; display: grid; place-items: center; min-height: 390px; }
+    .orbit { position: absolute; width: min(370px, 90%); aspect-ratio: 1; border: 1px solid #cbd9e7; border-radius: 50%; box-shadow: 0 0 0 22px rgba(201,217,233,.22), 0 0 0 48px rgba(201,217,233,.13); }
+    .profile-card { position: relative; z-index: 1; width: min(300px, 82%); padding: 36px 25px 31px; text-align: center; border: 1px solid rgba(255,255,255,.9); border-radius: 46% 46% 24px 24px; background: linear-gradient(155deg, #fff 5%, #e9f0f7 100%); box-shadow: var(--shadow); }
+    .monogram { width: 148px; height: 148px; display: grid; place-items: center; margin: 0 auto 22px; border-radius: 50%; color: white; background: linear-gradient(145deg, #263f5e, #7899ba); border: 9px solid rgba(255,255,255,.65); font-family: Georgia, serif; font-size: 3.2rem; letter-spacing: -.07em; box-shadow: 0 12px 28px rgba(23,43,70,.18); }
+    .profile-card strong { display: block; color: var(--navy); font-family: Georgia, serif; font-size: 1.25rem; font-weight: 500; }
+    .profile-card small { display: block; color: var(--muted); margin-top: 5px; }
+    .floating-note { position: absolute; z-index: 2; right: -4px; bottom: 38px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 15px; background: white; color: var(--navy); font-size: .8rem; font-weight: 700; box-shadow: var(--shadow); }
+
+    section { padding: 82px 0; border-top: 1px solid rgba(220,228,236,.9); }
+    .section-heading { margin-bottom: 32px; }
+    .section-kicker { color: #7899ba; text-transform: uppercase; letter-spacing: .18em; font-size: .73rem; font-weight: 800; }
+    h2 { color: var(--navy); font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.035em; line-height: 1.15; margin-top: 5px; }
+    .section-intro { color: var(--muted); margin-top: 9px; max-width: 650px; }
+    .about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; }
+    .panel { background: rgba(255,255,255,.86); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: 0 10px 32px rgba(23,43,70,.045); }
+    .panel p { color: var(--muted); }
+    .info-row { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .info-row:last-child { border: 0; padding-bottom: 0; }
+    .info-row b { display: block; color: #7899ba; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; }
+    .info-row span { color: var(--navy); font-weight: 650; }
+    .education-card { display: flex; align-items: flex-start; gap: 22px; }
+    .education-icon { flex: 0 0 54px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 17px; background: var(--blue-2); color: var(--navy); font-size: 1.35rem; }
+    .education-card h3 { color: var(--navy); font-family: Georgia, serif; font-size: 1.4rem; font-weight: 500; line-height: 1.3; }
+    .education-card p { color: var(--muted); margin-top: 5px; }
+    .education-level { display: inline-block; margin-top: 17px; padding: 6px 12px; border-radius: 999px; background: var(--blue-2); color: var(--navy-2); font-size: .78rem; font-weight: 700; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 13px; }
+    .skill { padding: 12px 19px; border: 1px solid #d6e1eb; border-radius: 999px; color: var(--navy); background: linear-gradient(135deg, white, #edf3f8); font-weight: 650; box-shadow: 0 5px 16px rgba(23,43,70,.035); transition: transform .2s, box-shadow .2s; }
+    .skill:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(23,43,70,.08); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+    .project { position: relative; overflow: hidden; min-height: 235px; padding: 29px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.9); box-shadow: 0 10px 32px rgba(23,43,70,.045); transition: transform .25s, box-shadow .25s; }
+    .project:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(23,43,70,.09); }
+    .project::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #7899ba, #c9d9e9, transparent); }
+    .project-number { color: #8aa5c0; font-size: .75rem; font-weight: 800; letter-spacing: .15em; }
+    .project h3 { color: var(--navy); font-family: Georgia, serif; font-weight: 500; font-size: 1.45rem; line-height: 1.25; margin: 14px 0 10px; }
+    .project p { color: var(--muted); font-size: .94rem; }
+    .project-tag { display: inline-block; margin-top: 18px; padding: 6px 11px; border-radius: 999px; background: var(--blue-2); color: var(--navy-2); font-size: .75rem; font-weight: 700; }
+    .goal-panel { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 22px; background: var(--navy); color: white; border-radius: 26px; padding: 36px; box-shadow: 0 18px 45px rgba(23,43,70,.15); }
+    .goal-mark { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 17px; background: rgba(255,255,255,.12); font-size: 1.5rem; }
+    .goal-panel h3 { font-family: Georgia, serif; font-size: 1.65rem; font-weight: 500; margin-bottom: 8px; }
+    .goal-panel p { color: #d5e0eb; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 35px; border: 1px solid var(--line); border-radius: 25px; background: linear-gradient(120deg, white, #eaf1f7); }
+    .contact-panel p { color: var(--muted); margin-top: 6px; }
+    .email-link { display: inline-flex; align-items: center; gap: 9px; padding: 12px 17px; background: var(--navy); color: white; border-radius: 999px; font-weight: 700; font-size: .88rem; white-space: nowrap; }
+    footer { padding: 28px 0; color: var(--muted); text-align: center; font-size: .84rem; border-top: 1px solid var(--line); }
+
+    @media (max-width: 800px) {
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; flex-direction: column; align-items: flex-start; gap: 14px; background: rgba(247,248,250,.98); border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .hero { grid-template-columns: 1fr; gap: 25px; padding: 68px 0 80px; }
+      .hero-visual { min-height: 350px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .project-grid { grid-template-columns: 1fr; }
+      section { padding: 62px 0; }
+      .panel, .project { padding: 23px; }
+      .goal-panel { grid-template-columns: 1fr; padding: 27px; }
+      .floating-note { right: 0; bottom: 18px; }
+      h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
+      .email-link { white-space: normal; overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">ELHAM <span>AHMED</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#goal">Goal</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home" style="border-top:0">
+      <div>
+        <div class="eyebrow">Personal Portfolio</div>
+        <h1>Hello, I'm<br><span>Elham Ahmed.</span></h1>
+        <p class="hero-copy">A second-year Computer and Information Technology student interested in programming, software development, and emerging technologies — especially artificial intelligence.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore My Projects <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Elham Ahmed monogram design">
+        <div class="orbit"></div>
+        <div class="profile-card">
+          <div class="monogram">EA</div>
+          <strong>Elham Ahmed Mohamed</strong>
+          <small>Computer &amp; Information Technology Student</small>
+        </div>
+        <div class="floating-note">Learning · Building · Growing</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">A little about me</div>
+          <h2>About Me</h2>
+          <p class="section-intro">Curiosity, continuous learning, and practical experience are at the heart of my journey in technology.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I am a second-year student at the Faculty of Computer and Information Technology at Innovation University. I am interested in programming, software development, and emerging technologies, especially artificial intelligence. I am continuously working to strengthen my technical knowledge through coursework and practical projects.</p>
+          </div>
+          <div class="panel">
+            <div class="info-row"><b>University</b><span>Innovation University</span></div>
+            <div class="info-row"><b>Faculty</b><span>Computer and Information Technology</span></div>
+            <div class="info-row"><b>Academic Level</b><span>Second-Year Student</span></div>
+            <div class="info-row"><b>Main Interest</b><span>Artificial Intelligence</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">My learning journey</div>
+          <h2>Education</h2>
+        </div>
+        <div class="panel education-card">
+          <div class="education-icon" aria-hidden="true">✦</div>
+          <div>
+            <h3>Faculty of Computer and Information Technology</h3>
+            <p>Innovation University</p>
+            <span class="education-level">Second Year</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Tools &amp; technologies</div>
+          <h2>My Skills</h2>
+          <p class="section-intro">Technologies and tools I have worked with through learning and academic practice.</p>
+        </div>
+        <div class="skills-list">
+          <span class="skill">C++</span>
+          <span class="skill">C#</span>
+          <span class="skill">HTML</span>
+          <span class="skill">Microsoft Excel</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Selected academic work</div>
+          <h2>My Projects</h2>
+          <p class="section-intro">A selection of academic and practical projects that reflect my growing interest in software and technology.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-number">PROJECT 01</div>
+            <h3>Smart Hospital System</h3>
+            <p>A project focused on a smart hospital concept and the use of technology to support patient monitoring.</p>
+            <span class="project-tag">Healthcare Technology</span>
+          </article>
+          <article class="project">
+            <div class="project-number">PROJECT 02</div>
+            <h3>C++ Projects</h3>
+            <p>Academic programming projects using C++ to practice logic, problem-solving, and structured programming.</p>
+            <span class="project-tag">C++ · Programming</span>
+          </article>
+          <article class="project">
+            <div class="project-number">PROJECT 03</div>
+            <h3>HTML Projects</h3>
+            <p>Web page assignments using HTML to organize information and create basic website structures.</p>
+            <span class="project-tag">HTML · Web Development</span>
+          </article>
+          <article class="project">
+            <div class="project-number">PROJECT 04</div>
+            <h3>Arduino Projects</h3>
+            <p>Practical academic work exploring Arduino and the connection between programming and electronic components.</p>
+            <span class="project-tag">Arduino · Electronics</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="goal">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Looking ahead</div>
+          <h2>My Career Goal</h2>
+        </div>
+        <div class="goal-panel">
+          <div class="goal-mark" aria-hidden="true">✧</div>
+          <div>
+            <h3>Building a future in Artificial Intelligence</h3>
+            <p>I aim to become an engineer and developer in the field of artificial intelligence. I want to keep learning, improve my programming abilities, and gain practical experience that will help me contribute to future technology projects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Let's connect</div>
+          <h2>Contact Me</h2>
+        </div>
+        <div class="contact-panel">
+          <div>
+            <h3 style="color:var(--navy);font-family:Georgia,serif;font-weight:500;font-size:1.55rem">Have a project or opportunity in mind?</h3>
+            <p>Feel free to reach out by email.</p>
+          </div>
+          <a class="email-link" href="mailto:elham.mohamed.25030058@iu.edu.eg">✉ elham.mohamed.25030058@iu.edu.eg</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Elham Ahmed Mohamed · Personal Portfolio</div>
+  </footer>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
